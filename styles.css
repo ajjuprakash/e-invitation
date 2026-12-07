@@ -52,3 +52,10 @@
 .opening.fallback-opening .opening-caption{opacity:0;transition:opacity .35s}
 @media(max-height:650px){.invitation-card{height:min(43svh,300px);min-height:210px}.invitation-content{gap:9px}.invitation-names{font-size:clamp(26px,6vw,33px)}.hero-welcome{font-size:13px;margin-top:10px}.hero-line{margin-top:17px;margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.invitation-card,.invitation-card *{animation:none!important;transition:none!important}}
+
+/* A brief, non-interactive shimmer during the opening transition. */
+.opening-glitter{position:fixed;z-index:70;inset:0;overflow:hidden;pointer-events:none}
+.opening-glitter span{position:absolute;left:50%;top:50%;display:block;opacity:0;pointer-events:none;will-change:transform,opacity}
+.opening-glitter .glitter-star{color:#e0b977;font:var(--spark-size)/1 Georgia,serif;text-shadow:0 0 6px #fff,0 0 13px #e8bc79}
+.opening-glitter .glitter-dot{width:var(--spark-size);height:var(--spark-size);border-radius:50%;background:#fff8e9;box-shadow:0 0 5px 2px #f4d59c,0 0 12px #e8bc79}
+@media(prefers-reduced-motion:reduce){.opening-glitter{display:none}}
