@@ -9,28 +9,47 @@
   openButton.addEventListener('click', () => {
     if (openButton.disabled) return;
     openButton.disabled = true;
+    const glitterLayer = $('opening-glitter');
     function finish() {
       opening.hidden = true;
+      glitterLayer.replaceChildren();
       document.documentElement.classList.remove('is-locked');
       try { $('names').focus({preventScroll:true}); } catch (_) { $('names').focus(); }
     }
     if (reduced) { finish(); return; }
     if (!window.gsap) {
       opening.classList.add('fallback-opening');
-      setTimeout(() => opening.classList.add('leaving'), 1750);
-      setTimeout(finish, 2550);
+      setTimeout(() => opening.classList.add('leaving'), 2000);
+      setTimeout(finish, 2800);
       return;
     }
     const g = window.gsap;
+    const paper = document.querySelector('.book-paper');
+    const paperWidth = paper.getBoundingClientRect().width || 280;
+    const zoom = Math.min(2.2, Math.max(1.45, window.innerWidth * .88 / paperWidth));
+    const sparks = [];
+    for (let i=0; i<24; i++) {
+      const spark=document.createElement('span');
+      spark.className = i % 3 === 0 ? 'glitter-star' : 'glitter-dot';
+      if (i % 3 === 0) spark.textContent='✦';
+      spark.style.setProperty('--spark-size', (i % 3 === 0 ? 8 + Math.random()*7 : 2 + Math.random()*3).toFixed(1)+'px');
+      glitterLayer.appendChild(spark); sparks.push(spark);
+    }
+    const rangeX = Math.min(window.innerWidth*.40, 350);
+    const rangeY = Math.min(window.innerHeight*.31, 250);
     const timeline = g.timeline({onComplete:finish});
     timeline
-      .to('.opening-caption', {autoAlpha:0, y:6, duration:.45, ease:'power2.out'}, 0)
-      .to('.invitation-glow', {xPercent:90, duration:1.45, ease:'power1.inOut'}, 0)
-      .to('.invitation-card', {y:-12, scale:1.04, duration:.65, ease:'power2.out'}, 0)
-      .to('.invitation-card', {scale:1.55, y:-14, duration:1.8, ease:'power2.inOut'}, .5)
-      .to('.invitation-card', {autoAlpha:0, duration:.9, ease:'power2.inOut'}, 1.4)
-      .to(opening, {autoAlpha:0, duration:1.15, ease:'power2.inOut'}, 1.4)
-      .fromTo('.hero-content', {autoAlpha:0, y:15, scale:.94}, {autoAlpha:1, y:0, scale:1, duration:1.2, ease:'power2.out', clearProps:'transform,opacity,visibility'}, 1.55);
+      .to('.book-seal', {scale:.72, autoAlpha:0, duration:.55, ease:'power2.in'}, 0)
+      .to(['.opening-overline','.opening-caption'], {autoAlpha:0, y:-8, duration:.5}, 0)
+      .to('.book-door-left', {rotationY:-105, duration:1.65, ease:'power3.inOut'}, .32)
+      .to('.book-door-right', {rotationY:105, duration:1.65, ease:'power3.inOut'}, .32)
+      .to(['.book-door-left','.book-door-right'], {autoAlpha:0, duration:.7, ease:'sine.inOut'}, 1.65)
+      .fromTo(paper, {scale:.96}, {scale:zoom, duration:2.65, ease:'sine.inOut'}, .95)
+      .fromTo('.paper-star,.paper-overline,.paper-names,.paper-date', {autoAlpha:.35, y:10}, {autoAlpha:1, y:0, duration:.8, stagger:.12, ease:'power2.out'}, .95)
+      .fromTo(sparks, {x:0, y:0, scale:.2, autoAlpha:0}, {x:()=>(Math.random()*2-1)*rangeX, y:()=>(Math.random()*2-1)*rangeY, scale:()=>.7+Math.random()*.8, autoAlpha:1, rotation:()=>Math.random()*140-70, duration:1.35, stagger:.025, ease:'power2.out'}, 1.45)
+      .to(sparks, {autoAlpha:0, scale:.3, duration:.85, stagger:.015, ease:'sine.inOut'}, 2.8)
+      .to(opening, {autoAlpha:0, duration:1.4, ease:'sine.inOut'}, 2.55)
+      .fromTo('.hero-content', {autoAlpha:0, y:12, scale:.96}, {autoAlpha:1, y:0, scale:1, duration:1.5, ease:'sine.out', clearProps:'transform,opacity,visibility'}, 2.65);
   }, {once:true});
 
   // Snow is decorative, never blocks interaction, and respects reduced motion.
