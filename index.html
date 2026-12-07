@@ -14,13 +14,16 @@
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="opening" id="opening" role="dialog" aria-modal="true" aria-label="Open wedding invitation" hidden>
   <p class="opening-verse">“You are good and do only good.” <span>Psalm 119:68 · NLT</span></p>
-  <div class="opening-inner book-inner">
-    <p class="opening-overline">A celebration is waiting for you</p>
-    <button class="gatefold" id="open-invitation" type="button" aria-label="Open the wedding invitation">
-      <span class="book-paper" aria-hidden="true"><span class="paper-star">✦</span><span class="paper-overline">THE WEDDING OF</span><span class="paper-names">Ajith Kumar <i>&amp;</i> Sharon</span><span class="paper-date">08 · 01 · 2027</span></span>
-      <span class="book-door book-door-left" aria-hidden="true"><span class="door-detail"></span><span class="door-word door-word-left">A</span></span>
-      <span class="book-door book-door-right" aria-hidden="true"><span class="door-detail"></span><span class="door-word door-word-right">S</span></span>
-      <span class="book-seal" aria-hidden="true"><span>✦</span></span>
+  <div class="opening-inner single-opening">
+    <button class="invitation-card" id="open-invitation" type="button" aria-label="Open the wedding invitation">
+      <span class="invitation-glow" aria-hidden="true"></span>
+      <span class="invitation-content" aria-hidden="true">
+        <span class="invitation-star">✦</span>
+        <span class="invitation-eyebrow">Welcome to our wedding</span>
+        <span class="invitation-names">Ajith Kumar <i>&amp;</i> Sharon</span>
+        <span class="invitation-rule"></span>
+        <span class="invitation-date">08 · 01 · 2027</span>
+      </span>
     </button>
     <p class="opening-caption"><span class="caption-line"></span> Tap to open <span class="caption-line"></span></p>
   </div>
@@ -31,24 +34,25 @@
     <div class="hero-top"><span>A &amp; S</span><span>08 · 01 · 2027</span></div>
     <p class="verse">“You are good and do only good.”<small>Psalm 119:68 · NLT</small></p>
     <div class="hero-content">
-      <p class="eyebrow">Together with our families</p>
+      <p class="eyebrow">Welcome to our wedding celebration</p>
       <h1 id="names" tabindex="-1"><span>Ajith Kumar</span><i>&amp;</i><span>Sharon</span></h1>
       <div class="hero-line" aria-hidden="true"><span>✦</span></div>
       <p class="hero-date">Friday, 8 January 2027 <span>·</span> Mettupalayam</p>
+      <p class="hero-welcome">With love in our hearts, we invite you to celebrate this beautiful beginning with us.</p>
     </div>
     <a class="scroll-prompt" href="#story"><span>Scroll to explore</span><span class="arrow" aria-hidden="true">↓</span></a>
     <span class="heart heart-left" aria-hidden="true">♥</span><span class="heart heart-right" aria-hidden="true">♥</span>
   </section>
   <section class="story section" id="story">
     <div class="story-copy reveal"><p class="eyebrow">A moment to cherish</p><h2>A little glimpse<br><em>of our story.</em></h2><p class="lead">Together with our families, we joyfully invite you to share in our happiness as we begin this beautiful new chapter.</p><span class="tiny-star" aria-hidden="true">✦</span></div>
-    <div class="photo-wrap reveal"><button class="photo-button" id="photo-open" type="button" aria-label="Open wedding photograph"><span class="photo-frame"><img src="IMG_0186.jpeg" alt="Wedding photograph of Ajith Kumar and Sharon" loading="lazy" decoding="async"></span><span class="photo-hint">A moment to cherish <span>↗</span></span></button><p class="photo-missing" id="photo-missing" hidden>The photo will appear here when IMG_0186.jpeg is added beside the website files.</p></div>
+    <div class="photo-wrap reveal"><button class="photo-button" id="photo-open" type="button" aria-label="Open wedding photograph"><span class="photo-frame"><img src="Image.jpg" alt="Wedding photograph of Ajith Kumar and Sharon" loading="lazy" decoding="async"></span><span class="photo-hint">A moment to cherish <span>↗</span></span></button><p class="photo-missing" id="photo-missing" hidden>The photo will appear here when Image.jpg is added beside the website files.</p></div>
   </section>
   <section class="families section" id="families">
     <span class="small-heart heart-a" aria-hidden="true">♥</span><span class="small-heart heart-b" aria-hidden="true">♥</span>
     <div class="section-heading reveal"><p class="eyebrow">With joyful hearts</p><h2>Two families,<br><em>one celebration.</em></h2><p class="lead">We invite you to celebrate with us.</p></div>
     <div class="family-grid">
-      <article class="family-card reveal"><span class="card-number">01 / THE GROOM</span><span class="card-ornament" aria-hidden="true">✧</span><h3>Parents of the groom</h3><p>Mr. C. J. Prakash<br>&amp; Mrs. Amutha Prakash</p><small>Nunthala, Ooty</small></article>
-      <article class="family-card reveal"><span class="card-number">02 / THE BRIDE</span><span class="card-ornament" aria-hidden="true">✧</span><h3>Parents of the bride</h3><p>Mr. K. Kumaresh<br>&amp; Mrs. Sona Kumaresh</p><small>Mudiacombai, Kotagiri</small></article>
+      <article class="family-card reveal"><span class="card-ornament" aria-hidden="true">✧</span><h3>Parents of the groom</h3><p>Mr. C. J. Prakash<br>&amp; Mrs. Amutha Prakash</p><small>Nunthala, Ooty</small></article>
+      <article class="family-card reveal"><span class="card-ornament" aria-hidden="true">✧</span><h3>Parents of the bride</h3><p>Mr. K. Kumaresh<br>&amp; Mrs. Sona Kumaresh</p><small>Mudiacombai, Kotagiri</small></article>
     </div>
   </section>
   <section class="date-section section" id="date">
@@ -58,10 +62,10 @@
       <div class="count-area reveal"><p class="eyebrow">Counting down to our day</p><h3>Something wonderful<br><em>is on its way.</em></h3><p class="scratch-help" id="scratch-help" hidden>Scratch each box to reveal the countdown</p><div class="countdown" id="countdown" aria-label="Countdown to the wedding"><div class="count-item"><strong id="days">--</strong><span>days</span></div><div class="count-item"><strong id="hours">--</strong><span>hours</span></div><div class="count-item"><strong id="minutes">--</strong><span>minutes</span></div><div class="count-item"><strong id="seconds">--</strong><span>seconds</span></div></div><button id="reveal-countdown" class="text-button" type="button" hidden>Reveal countdown instead</button><p id="count-note" class="count-note" aria-live="polite"></p></div>
     </div>
   </section>
-  <section class="celebration section" id="celebration"><span class="small-heart heart-c" aria-hidden="true">♥</span><div class="celebration-inner reveal"><p class="eyebrow light">The celebration</p><h2>Come celebrate<br><em>with us.</em></h2><div class="celebration-rule" aria-hidden="true"><span>✦</span></div><p class="event-date">FRIDAY · 08 JANUARY 2027 · 11:00 AM</p><h3>V.S.K. Rangaiya Mahal</h3><p class="event-place">Mettupalayam</p><p class="officiant">To be solemnized by<br><strong>Pr. N. Ananthakumar</strong></p><p class="event-note">Followed by lunch and reception</p><div class="actions"><a class="button button-light" href="https://maps.app.goo.gl/PMsRJVUDx3HvtG877?g_st=ic" target="_blank" rel="noopener noreferrer">View location <span>↗</span></a><button class="button button-outline" id="share" type="button">Share invitation <span>↗</span></button></div><p id="share-status" class="share-status" role="status"></p></div></section>
-  <footer class="footer"><p class="eyebrow">Sharing the happiness</p><p class="footer-name">The Hosabhadhukku Family</p><p>We look forward to celebrating with you.</p><span aria-hidden="true">✧</span><a href="#main-content">Back to top ↑</a></footer>
+  <section class="celebration section" id="celebration"><span class="small-heart heart-c" aria-hidden="true">♥</span><div class="celebration-inner reveal"><p class="eyebrow light">The celebration</p><h2>Come celebrate<br><em>with us.</em></h2><div class="celebration-rule" aria-hidden="true"><span>✦</span></div><p class="event-date">FRIDAY · 08 JANUARY 2027 · 11:00 AM</p><h3>V.S.K. Rangaiya Mahal</h3><p class="event-place">Mettupalayam</p><p class="event-note">Followed by lunch and reception</p><div class="actions"><a class="button button-light" href="https://maps.app.goo.gl/PMsRJVUDx3HvtG877?g_st=ic" target="_blank" rel="noopener noreferrer">View location <span>↗</span></a></div></div></section>
+  <footer class="footer"><p class="eyebrow">Sharing the happiness</p><p>We look forward to celebrating with you.</p><span aria-hidden="true">✧</span><a href="#main-content">Back to top ↑</a></footer>
 </main>
-<dialog class="photo-dialog" id="photo-dialog" aria-label="Wedding photograph"><button class="dialog-close" id="photo-close" type="button" aria-label="Close photograph">×</button><img src="IMG_0186.jpeg" alt="Wedding photograph of Ajith Kumar and Sharon"></dialog>
+<dialog class="photo-dialog" id="photo-dialog" aria-label="Wedding photograph"><button class="dialog-close" id="photo-close" type="button" aria-label="Close photograph">×</button><img src="Image.jpg" alt="Wedding photograph of Ajith Kumar and Sharon"></dialog>
 <noscript><p class="no-js">For the animated opening and interactive countdown, please enable JavaScript. The invitation details above are still available.</p></noscript>
 </body>
 </html>
