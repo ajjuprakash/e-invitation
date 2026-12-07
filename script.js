@@ -17,21 +17,20 @@
     if (reduced) { finish(); return; }
     if (!window.gsap) {
       opening.classList.add('fallback-opening');
-      setTimeout(() => opening.classList.add('leaving'), 2000);
-      setTimeout(finish, 2800);
+      setTimeout(() => opening.classList.add('leaving'), 1750);
+      setTimeout(finish, 2550);
       return;
     }
     const g = window.gsap;
     const timeline = g.timeline({onComplete:finish});
     timeline
-      .to('.book-seal', {scale:.72, autoAlpha:0, duration:.55, ease:'power2.in'}, 0)
-      .to(['.opening-overline','.opening-caption'], {autoAlpha:0, y:-8, duration:.5}, 0)
-      .to('.book-door-left', {rotationY:-105, duration:1.65, ease:'power3.inOut'}, .32)
-      .to('.book-door-right', {rotationY:105, duration:1.65, ease:'power3.inOut'}, .32)
-      .fromTo('.book-paper', {scale:.96}, {scale:1.28, duration:2.05, ease:'power2.inOut'}, .85)
-      .fromTo('.paper-star,.paper-overline,.paper-names,.paper-date', {autoAlpha:.35, y:10}, {autoAlpha:1, y:0, duration:.7, stagger:.12, ease:'power2.out'}, 1.0)
-      .to(opening, {autoAlpha:0, duration:1.05, ease:'power2.inOut'}, 2.45)
-      .fromTo('.hero-content', {autoAlpha:0, y:22, scale:.92}, {autoAlpha:1, y:0, scale:1, duration:1.25, ease:'power2.out', clearProps:'transform,opacity,visibility'}, 2.55);
+      .to('.opening-caption', {autoAlpha:0, y:6, duration:.45, ease:'power2.out'}, 0)
+      .to('.invitation-glow', {xPercent:90, duration:1.45, ease:'power1.inOut'}, 0)
+      .to('.invitation-card', {y:-12, scale:1.04, duration:.65, ease:'power2.out'}, 0)
+      .to('.invitation-card', {scale:1.55, y:-14, duration:1.8, ease:'power2.inOut'}, .5)
+      .to('.invitation-card', {autoAlpha:0, duration:.9, ease:'power2.inOut'}, 1.4)
+      .to(opening, {autoAlpha:0, duration:1.15, ease:'power2.inOut'}, 1.4)
+      .fromTo('.hero-content', {autoAlpha:0, y:15, scale:.94}, {autoAlpha:1, y:0, scale:1, duration:1.2, ease:'power2.out', clearProps:'transform,opacity,visibility'}, 1.55);
   }, {once:true});
 
   // Snow is decorative, never blocks interaction, and respects reduced motion.
@@ -122,12 +121,5 @@
   $('photo-open').addEventListener('click', () => { if (typeof dialog.showModal === 'function') dialog.showModal(); else window.open(photo.src, '_blank', 'noopener'); });
   $('photo-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  $('share').addEventListener('click', async () => {
-    const status=$('share-status'), data={title:'Ajith Kumar & Sharon | Wedding Invitation', text:'Join us for our wedding celebration on 8 January 2027.', url:location.href};
-    try {
-      if (navigator.share) { await navigator.share(data); status.textContent=''; }
-      else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(data.url); status.textContent='Invitation link copied.'; }
-      else { status.textContent='Copy the page address to share this invitation.'; }
-    } catch (error) { if (error.name !== 'AbortError') status.textContent='Please copy the page address to share this invitation.'; }
-  });
+
 })();
