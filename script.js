@@ -9,17 +9,29 @@
   openButton.addEventListener('click', () => {
     if (openButton.disabled) return;
     openButton.disabled = true;
-    opening.classList.add('is-opening');
-    const reveal = () => {
-      opening.classList.add('leaving');
-      const finish = () => {
-        opening.hidden = true;
-        document.documentElement.classList.remove('is-locked');
-        try { $('names').focus({preventScroll:true}); } catch (_) { $('names').focus(); }
-      };
-      if (reduced) finish(); else setTimeout(finish, 1000);
-    };
-    if (reduced) reveal(); else setTimeout(reveal, 2300);
+    function finish() {
+      opening.hidden = true;
+      document.documentElement.classList.remove('is-locked');
+      try { $('names').focus({preventScroll:true}); } catch (_) { $('names').focus(); }
+    }
+    if (reduced) { finish(); return; }
+    if (!window.gsap) {
+      opening.classList.add('fallback-opening');
+      setTimeout(() => opening.classList.add('leaving'), 2000);
+      setTimeout(finish, 2800);
+      return;
+    }
+    const g = window.gsap;
+    const timeline = g.timeline({onComplete:finish});
+    timeline
+      .to('.book-seal', {scale:.72, autoAlpha:0, duration:.55, ease:'power2.in'}, 0)
+      .to(['.opening-overline','.opening-caption'], {autoAlpha:0, y:-8, duration:.5}, 0)
+      .to('.book-door-left', {rotationY:-105, duration:1.65, ease:'power3.inOut'}, .32)
+      .to('.book-door-right', {rotationY:105, duration:1.65, ease:'power3.inOut'}, .32)
+      .fromTo('.book-paper', {scale:.96}, {scale:1.28, duration:2.05, ease:'power2.inOut'}, .85)
+      .fromTo('.paper-star,.paper-overline,.paper-names,.paper-date', {autoAlpha:.35, y:10}, {autoAlpha:1, y:0, duration:.7, stagger:.12, ease:'power2.out'}, 1.0)
+      .to(opening, {autoAlpha:0, duration:1.05, ease:'power2.inOut'}, 2.45)
+      .fromTo('.hero-content', {autoAlpha:0, y:22, scale:.92}, {autoAlpha:1, y:0, scale:1, duration:1.25, ease:'power2.out', clearProps:'transform,opacity,visibility'}, 2.55);
   }, {once:true});
 
   // Snow is decorative, never blocks interaction, and respects reduced motion.
@@ -40,7 +52,7 @@
   // Reveal content only when supported; otherwise it stays visible.
   if ('IntersectionObserver' in window && !reduced) {
     const observer = new IntersectionObserver((entries, obs) => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.remove('pending'); obs.unobserve(entry.target); }
+      if (entry.isIntersecting) { entry.target.classList.remove('pending'); if (window.gsap) window.gsap.fromTo(entry.target, {opacity:0, y:25}, {opacity:1, y:0, duration:.85, ease:'power2.out', clearProps:'transform,opacity'}); obs.unobserve(entry.target); }
     }), {threshold:.08, rootMargin:'0px 0px -20px 0px'});
     document.querySelectorAll('.reveal').forEach(el => { el.classList.add('pending'); observer.observe(el); });
   }
