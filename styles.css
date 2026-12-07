@@ -12,3 +12,23 @@
 @media(max-width:700px){.story{grid-template-columns:1fr;gap:35px}.story-copy{text-align:center;margin:auto}.story-copy .lead{margin:18px auto}.photo-wrap{max-width:340px}.date-layout{grid-template-columns:1fr;max-width:370px;gap:42px}.count-area{text-align:center}.countdown{justify-content:center}.count-item{width:70px}.section-heading .lead{max-width:300px}.section{padding:76px 23px}.family-grid{gap:10px}.family-card{padding:20px 9px;min-height:235px}.family-card p{font-size:15px}.family-card h3{font-size:9px}.card-number{font-size:8px}.hero h1{font-size:clamp(49px,11vw,76px)}}
 @media(max-height:650px){.opening-verse{top:24px}.opening-overline{margin-bottom:14px}.opening-caption{margin-top:15px}.envelope{height:190px}.envelope-paper{height:155px}.envelope-seal{top:72px}.hero{padding-top:125px;padding-bottom:80px}.hero h1{font-size:clamp(43px,9vw,67px)}.verse{top:62px}.scroll-prompt{bottom:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none}.reveal.pending{opacity:1;transform:none}}
+
+
+/* GSAP gatefold: two hinged panels reveal the invitation beneath. */
+.opening{transition:none;perspective:1400px}
+.book-inner{position:relative;z-index:2}
+.gatefold{position:relative;display:block;width:min(70vw,318px);height:min(49svh,380px);min-height:260px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;perspective:1200px;transform-style:preserve-3d;filter:drop-shadow(0 25px 35px #6c3d3e38);touch-action:manipulation}
+.gatefold span{pointer-events:none}
+.book-paper{position:absolute;inset:4px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(145deg,#fffdf8,#faf2e9);color:#724351;box-shadow:0 8px 30px #6b3f3a2a;transform-origin:50% 50%;will-change:transform,opacity}
+.paper-star{font:19px Georgia,serif;color:#b58c5d}.paper-overline,.paper-date{font:600 9px system-ui,sans-serif;letter-spacing:.2em;color:#a28270}.paper-names{font:400 clamp(22px,5vw,30px)/1.15 Georgia,serif;letter-spacing:-.03em}.paper-names i{display:block;margin:7px 0;color:#af8c61;font-size:.65em;font-weight:400}.paper-date{font-size:10px}
+.book-door{position:absolute;z-index:3;top:0;bottom:0;width:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#7c4957,#925e68 48%,#764450);border:1px solid #bb9374;backface-visibility:hidden;transform-style:preserve-3d;will-change:transform}
+.book-door-left{left:0;transform-origin:left center;border-right-color:#e4c2a58c}.book-door-right{right:0;transform-origin:right center;border-left-color:#54323b80;background:linear-gradient(120deg,#764450,#925e68 52%,#7c4957)}
+.door-detail{position:absolute;inset:11px;border:1px solid #e4c9a975;box-shadow:inset 0 0 0 4px #ffffff08}.door-detail:before,.door-detail:after{content:'✧';position:absolute;color:#dfc39c;font:14px Georgia,serif}.door-detail:before{top:9px;left:10px}.door-detail:after{bottom:9px;right:10px}
+.door-word{position:relative;color:#f7e6d2;font:italic 55px/1 Georgia,serif;opacity:.83;text-shadow:0 1px 8px #57313a40}.door-word-left{margin-left:45%}.door-word-right{margin-right:45%}
+.book-seal{position:absolute;z-index:5;left:50%;top:50%;width:54px;height:54px;display:grid;place-items:center;border:2px solid #dfc3a1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#d2aa80,#956a4e);box-shadow:0 5px 15px #44242d55;transform:translate(-50%,-50%);color:#fff9eb;font:20px Georgia,serif;will-change:transform,opacity}
+.opening-caption{display:flex;align-items:center;gap:12px}.caption-line{display:block;width:26px;height:1px;background:#b58d79;opacity:.7}
+.gatefold:hover .book-seal{filter:brightness(1.12)}
+/* A working, simpler opening remains available if GSAP cannot load. */
+.opening.fallback-opening{transition:opacity .8s ease,visibility .8s ease}.fallback-opening .book-door{transition:transform 1.3s cubic-bezier(.22,1,.36,1)}.fallback-opening .book-door-left{transform:rotateY(-105deg)}.fallback-opening .book-door-right{transform:rotateY(105deg)}.fallback-opening .book-seal{opacity:0;transition:opacity .3s}.fallback-opening .book-paper{transform:scale(1.2);transition:transform 2s ease}
+@media(max-height:650px){.gatefold{height:min(43svh,300px);min-height:220px}.opening-overline{margin-bottom:14px}.opening-caption{margin-top:12px}.door-word{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.gatefold *{animation:none!important;transition:none!important}}
