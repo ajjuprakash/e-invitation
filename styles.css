@@ -59,3 +59,25 @@
 .opening-glitter .glitter-star{color:#e0b977;font:var(--spark-size)/1 Georgia,serif;text-shadow:0 0 6px #fff,0 0 13px #e8bc79}
 .opening-glitter .glitter-dot{width:var(--spark-size);height:var(--spark-size);border-radius:50%;background:#fff8e9;box-shadow:0 0 5px 2px #f4d59c,0 0 12px #e8bc79}
 @media(prefers-reduced-motion:reduce){.opening-glitter{display:none}}
+
+/* Refined date, scratch panels and event information. */
+.calendar-grid .day-selected::before{color:#b9253a;animation:weddingHeartBlink 1.6s ease-in-out infinite}
+@keyframes weddingHeartBlink{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}50%{opacity:.52;transform:translate(-50%,-50%) scale(.92)}}
+.count-area .count-date{font-family:Georgia,serif;font-size:clamp(31px,4vw,43px);font-weight:700;color:#713e4e;letter-spacing:-.03em;margin:0 0 10px}
+.count-date strong{font-weight:700}.count-date sup{font-size:.46em;vertical-align:super;letter-spacing:0}
+.count-item{padding:6px 4px 12px}
+.count-item .count-value{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:46px;overflow:hidden}
+.count-item .count-value strong{position:relative;font-variant-numeric:tabular-nums;line-height:1}
+.count-value .scratch-cover{position:absolute;z-index:2;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.event-meta{display:flex;justify-content:center;align-items:stretch;gap:0;width:min(100%,480px);margin:30px auto 35px;border-block:1px solid #f1d4c04f}
+.event-meta-item{flex:1;padding:19px 15px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.event-meta-item+ .event-meta-item{border-left:1px solid #f1d4c04f}
+.meta-label,.venue-label{font:700 9px/1.4 var(--sans);letter-spacing:.19em;color:#f1ceb7}
+.event-meta-item strong{display:block;font:700 clamp(18px,3.4vw,23px)/1.35 var(--sans);letter-spacing:.01em;color:#fffdf7}
+.venue-label{margin:0 0 10px}.celebration h3{margin:0 0 8px}.event-place{font-size:17px;line-height:1.6;color:#fff1e5}
+.event-note{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:30px auto 0;padding:15px 22px;border:1px solid #e7c7aa80;background:#ffffff12;color:#fffaf4;font-size:17px;font-style:normal;line-height:1.5}
+.event-note svg,.location-button svg{flex:none;width:20px;height:20px}.event-note svg{color:#f1d0a6}.event-note strong{font-weight:700}
+.location-button{background:#e4c18e;border-color:#e4c18e;color:#452c31;gap:11px;font-weight:750;box-shadow:0 7px 18px #321a2540}
+.location-button:hover{background:#f5d8ac;border-color:#f5d8ac}.location-button span{margin-left:7px}
+@media(max-width:380px){.event-meta-item{padding:16px 8px}.event-meta-item strong{font-size:16px}.count-area .count-date{font-size:29px}.event-note{font-size:15px;padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.calendar-grid .day-selected::before{animation:none}}
