@@ -45,7 +45,7 @@
       .to('.book-door-right', {rotationY:105, duration:1.65, ease:'power3.inOut'}, .32)
       .to(['.book-door-left','.book-door-right'], {autoAlpha:0, duration:.7, ease:'sine.inOut'}, 1.65)
       .fromTo(paper, {scale:.96}, {scale:zoom, duration:2.65, ease:'sine.inOut'}, .95)
-      .fromTo('.paper-star,.paper-overline,.paper-names,.paper-date', {autoAlpha:.35, y:10}, {autoAlpha:1, y:0, duration:.8, stagger:.12, ease:'power2.out'}, .95)
+      .fromTo('.paper-star,.paper-overline,.paper-names', {autoAlpha:.35, y:10}, {autoAlpha:1, y:0, duration:.8, stagger:.12, ease:'power2.out'}, .95)
       .fromTo(sparks, {x:0, y:0, scale:.2, autoAlpha:0}, {x:()=>(Math.random()*2-1)*rangeX, y:()=>(Math.random()*2-1)*rangeY, scale:()=>.7+Math.random()*.8, autoAlpha:1, rotation:()=>Math.random()*140-70, duration:1.35, stagger:.025, ease:'power2.out'}, 1.45)
       .to(sparks, {autoAlpha:0, scale:.3, duration:.85, stagger:.015, ease:'sine.inOut'}, 2.8)
       .to(opening, {autoAlpha:0, duration:1.4, ease:'sine.inOut'}, 2.55)
@@ -93,7 +93,7 @@
   if (!countdown.hidden) {
     let remaining = 0;
     document.querySelectorAll('.count-item').forEach(box => {
-      const canvas = document.createElement('canvas'); canvas.className = 'scratch-cover'; canvas.setAttribute('aria-hidden', 'true'); box.appendChild(canvas);
+      const canvas = document.createElement('canvas'); canvas.className = 'scratch-cover'; canvas.setAttribute('aria-hidden', 'true'); box.querySelector('.count-value').appendChild(canvas);
       const ctx = canvas.getContext && canvas.getContext('2d', {willReadFrequently:true});
       if (!ctx) { canvas.remove(); return; }
       remaining++;
